@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive to-do list app built with HTML, CSS and JavaScript.">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">PLAN YOUR DAY</p>
+        <h1>My Tasks <span aria-hidden="true">✦</span></h1>
+        <p class="subtitle">A little progress every day adds up.</p>
+      </div>
+      <div class="date-card">
+        <span id="dayName">Today</span>
+        <strong id="dateText"></strong>
+      </div>
+    </header>
+
+    <section class="composer" aria-label="Add a task">
+      <label class="sr-only" for="taskInput">New task</label>
+      <input id="taskInput" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off">
+      <button id="addBtn" class="primary-btn" type="button">＋ Add task</button>
+    </section>
+    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+    <section class="stats" aria-label="Task summary">
+      <div class="stat"><span id="totalCount">0</span><small>Total tasks</small></div>
+      <div class="stat"><span id="pendingCount">0</span><small>Remaining</small></div>
+      <div class="stat"><span id="completedCount">0</span><small>Completed</small></div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-heading">
+        <h2>Your list</h2>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+          <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+        </div>
+      </div>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <span aria-hidden="true">☀</span>
+        <strong>No tasks here yet</strong>
+        <p>Add a task above and make today count.</p>
+      </div>
+      <div class="list-footer">
+        <span id="remainingText">0 tasks remaining</span>
+        <button id="clearCompletedBtn" class="text-btn" type="button">Clear completed</button>
+      </div>
+    </section>
+    <footer>Tasks are saved automatically in this browser.</footer>
+  </main>
+</body>
+</html>
